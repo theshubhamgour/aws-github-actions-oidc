@@ -1,0 +1,47 @@
+name: AWS OIDC demo (no access keys)
+
+# Manual trigger only, so nothing runs before the AWS side is set up.
+# After setup, you can add:
+#   push:
+#     branches: [main]
+on:
+  workflow_dispatch:
+
+# id-token: write is REQUIRED. Without it GitHub will not issue the
+# OIDC token and the AWS step fails with "Credentials could not be loaded".
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  aws-oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # The role ARN is NOT a secret. Store it as a repository *variable*:
+          # Settings -> Secrets and variables -> Actions -> Variables -> AWS_ROLE_ARN
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: gha-${{ github.run_id }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Who am I? (proves temporary credentials are used)
+        run: aws sts get-caller-identity
+
+      - name: Allowed action - list S3 buckets
+        run: aws s3 ls
+
+      - name: Denied action - try to create a bucket (expected to fail)
+        run: |
+          set +e
+          aws s3 mb "s3://oidc-demo-should-fail-${{ github.run_id }}"
+          if [ $? -ne 0 ]; then
+            echo "AccessDenied as expected: the role only has the permissions we gave it."
+          else
+            echo "Bucket was created - your role has more permissions than it should!"
+            exit 1
+          fi
