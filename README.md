@@ -247,9 +247,26 @@ Or in the console: delete the role, then (optionally) the identity provider.
 
 ## 13. References
 
-- [GitHub Docs – Configuring OpenID Connect in Amazon Web Services](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
-- [AWS IAM – Create an OIDC identity provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html)
-- [aws-actions/configure-aws-credentials](https://github.com/aws-actions/configure-aws-credentials)
+**GitHub**
+
+- [About security hardening with OpenID Connect](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect) – how GitHub's OIDC tokens work and every claim they contain (`sub`, `aud`, `repository`, `ref`, `environment`…)
+- [Configuring OpenID Connect in Amazon Web Services](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services) – GitHub's official AWS guide
+- [Controlling permissions for GITHUB_TOKEN (`permissions:` key)](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token)
+- [Store information in variables](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/store-information-in-variables) – repository variables (`vars.*`)
+- [Managing environments for deployment](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment) – required reviewers for prod
+
+**AWS**
+
+- [Create an OpenID Connect (OIDC) identity provider in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html)
+- [Create a role for OpenID Connect federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html)
+- [AssumeRoleWithWebIdentity – STS API reference](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html)
+- [Available keys for OIDC federation (condition keys)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html)
+- [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+- [IAM Access Analyzer policy generation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html)
+
+**Action used in the workflow**
+
+- [aws-actions/configure-aws-credentials](https://github.com/aws-actions/configure-aws-credentials) – README, inputs and latest release
 
 ---
 
